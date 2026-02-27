@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChefVault - Michelin Star Recipes from Legendary Chefs</title>
+  <meta name="description" content="Authentic recipes from Michelin-starred chefs and culinary legends. Beautifully designed PDF guides with step-by-step instructions.">
+  <link rel="canonical" href="https://chefvault.co">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👨‍🍳</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f4e4bc;
+      --gold-dark: #b8960c;
+      --cream: #faf8f5;
+      --charcoal: #1a1a1a;
+      --text: #2d2d2d;
+      --text-dim: #6b6b6b;
+      --accent: #8b0000;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2d2d2d 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4af37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--charcoal);
+      padding: 0.5rem 1.5rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .hero-stat-label {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      color: var(--text-dim);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Recipe Grid */
+    .recipes-section {
+      background: #fff;
+    }
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .recipe-card {
+      background: var(--cream);
+      border-radius: 1rem;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+
+    .recipe-image {
+      height: 240px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .recipe-image::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(transparent, rgba(0,0,0,0.4));
+    }
+
+    .recipe-chef {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+    }
+
+    .recipe-stars {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .recipe-content {
+      padding: 1.5rem;
+    }
+
+    .recipe-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .recipe-description {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+
+    .recipe-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+      margin-bottom: 1rem;
+    }
+
+    .recipe-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .recipe-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--charcoal);
+      text-decoration: none;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-dark {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .btn-dark:hover {
+      background: #333;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Collection Section */
+    .collection-section {
+      background: var(--charcoal);
+      color: #fff;
+    }
+
+    .collection-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      padding: 2.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .collection-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--gold);
+    }
+
+    .collection-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .collection-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .collection-card p {
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1.5rem;
+    }
+
+    .collection-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .collection-price span {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .feature h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature p {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 1rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-image {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 1rem 1rem 0 0;
+    }
+
+    .modal-content {
+      padding: 2rem;
+    }
+
+    .modal-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-chef {
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .modal-description {
+      color: var(--text-dim);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .modal-includes {
+      background: var(--cream);
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-includes h4 {
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-includes ul {
+      list-style: none;
+      color: var(--text-dim);
+    }
+
+    .modal-includes li {
+      padding: 0.4rem 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-includes li::before {
+      content: '✓';
+      color: var(--gold-dark);
+      font-weight: bold;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats { gap: 2rem; }
+      .recipe-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="badge">From the World's Greatest Kitchens</div>
+      <h1>Michelin Star <span>Recipes</span> at Home</h1>
+      <p>Authentic recipes from legendary chefs, beautifully designed with step-by-step photography. Cook like a master.</p>
+
+      <a href="#recipes" class="btn">Browse Recipes</a>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">16</div>
+          <div class="hero-stat-label">Recipes</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">12</div>
+          <div class="hero-stat-label">Legendary Chefs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">100%</div>
+          <div class="hero-stat-label">Tested & Verified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section>
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature">
+          <div class="feature-icon">📸</div>
+          <h3>Step-by-Step Photos</h3>
+          <p>Every technique photographed so you never miss a step</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>Chef's Notes</h3>
+          <p>Tips and secrets from the original masters</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🍷</div>
+          <h3>Wine Pairings</h3>
+          <p>Perfect wine recommendations for each dish</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">📱</div>
+          <h3>Instant Download</h3>
+          <p>Beautiful PDFs delivered to your inbox immediately</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recipes Grid -->
+  <section class="recipes-section" id="recipes">
+    <div class="container">
+      <div class="section-header">
+        <h2>The Collection</h2>
+        <p>Timeless recipes from culinary legends, adapted for the home kitchen</p>
+      </div>
+
+      <div class="recipe-grid" id="recipeGrid">
+        <!-- Recipes will be populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="collection-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 style="color: #fff;">Recipe Collections</h2>
+        <p style="color: rgba(255,255,255,0.6);">Save with our curated bundles</p>
+      </div>
+
+      <div class="collections-grid">
+        <div class="collection-card">
+          <div class="collection-icon">🇫🇷</div>
+          <h3>French Classics</h3>
+          <p>6 essential French recipes from Escoffier & Carême</p>
+          <div class="collection-price">$29 <span>$48 value</span></div>
+          <button class="btn" onclick="buyCollection('french')">Get Collection</button>
+        </div>
+        <div class="collection-card">
+          <div class="collection-icon">🍰</div>
+          <h3>Pastry Masters</h3>
+          <p>5 legendary desserts from the greatest pastry chefs</p>
+          <div class="collection-price">$24 <span>$40 value</span></div>
+          <button class="btn" onclick="buyCollection('pastry')">Get Collection</button>
+        </div>
+        <div class="collection-card">
+          <div class="collection-icon">👑</div>
+          <h3>Complete Vault</h3>
+          <p>All 16 recipes - the entire ChefVault collection</p>
+          <div class="collection-price">$49 <span>$120 value</span></div>
+          <button class="btn" onclick="buyCollection('complete')">Get Everything</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>ChefVault - Bringing Michelin kitchens to your home</p>
+    <p>Part of <a href="https://kaiprompts.com">Kai Empire</a></p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal" style="position: relative;">
+      <button class="close-modal" onclick="closeModal()">&times;</button>
+      <div class="modal-image" id="modalImage"></div>
+      <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+        <p class="modal-chef" id="modalChef"></p>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-includes">
+          <h4>This PDF includes:</h4>
+          <ul>
+            <li>Complete ingredient list with substitutions</li>
+            <li>Step-by-step photography</li>
+            <li>Chef's tips and techniques</li>
+            <li>Wine pairing suggestions</li>
+            <li>Plating guide</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-price" id="modalPrice"></div>
+          <button class="btn btn-dark" id="modalBuyBtn">Download PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const recipes = [
+      {
+        id: 'beef-bourguignon',
+        title: 'Beef Bourguignon',
+        chef: 'Auguste Escoffier',
+        stars: '⭐⭐⭐',
+        description: 'The quintessential French beef stew braised in red Burgundy wine with mushrooms, pearl onions, and lardons.',
+        time: '3.5 hrs',
+        difficulty: 'Intermediate',
+        price: 8,
+        image: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=800',
+        stripeLink: 'https://buy.stripe.com/9B628r0pj14Ycc4d0AcEw10'
+      },
+      {
+        id: 'coq-au-vin',
+        title: 'Coq au Vin',
+        chef: 'Julia Child / Escoffier',
+        stars: '⭐⭐⭐',
+        description: 'Chicken braised with wine, lardons, mushrooms, and garlic. A rustic masterpiece of French cuisine.',
+        time: '2.5 hrs',
+        difficulty: 'Intermediate',
+        price: 8,
+        image: 'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800',
+        stripeLink: 'https://buy.stripe.com/aFa8wP2xraFyb80d0AcEw11'
+      },
+      {
+        id: 'sole-meuniere',
+        title: 'Sole Meunière',
+        chef: 'Auguste Escoffier',
+        stars: '⭐⭐⭐',
+        description: 'Delicate sole fish pan-fried in brown butter with lemon and parsley. Simple elegance perfected.',
+        time: '30 min',
+        difficulty: 'Easy',
+        price: 6,
+        image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800',
+        stripeLink: 'https://buy.stripe.com/9B6bJ16NH6pi7VObWwcEw12'
+      },
+      {
+        id: 'vichyssoise',
+        title: 'Vichyssoise',
+        chef: 'Louis Diat',
+        stars: '⭐⭐',
+        description: 'Chilled leek and potato soup finished with cream. Created at the Ritz-Carlton New York.',
+        time: '1 hr + chill',
+        difficulty: 'Easy',
+        price: 5,
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800',
+        stripeLink: 'https://buy.stripe.com/3cI14nb3X7tm6RKaSscEw13'
+      },
+      {
+        id: 'creme-brulee',
+        title: 'Crème Brûlée',
+        chef: 'François Massialot',
+        stars: '⭐⭐⭐',
+        description: 'Rich vanilla custard with a perfectly caramelized sugar crust. The ultimate French dessert.',
+        time: '1.5 hrs',
+        difficulty: 'Intermediate',
+        price: 6,
+        image: 'https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?w=800',
+        stripeLink: 'https://buy.stripe.com/5kQ7sLb3XbJCb80bWwcEw14'
+      },
+      {
+        id: 'bearnaise-sauce',
+        title: 'Sauce Béarnaise',
+        chef: 'Fernand Point',
+        stars: '⭐⭐⭐',
+        description: 'The king of French sauces. Tarragon-infused hollandaise perfect for steak.',
+        time: '30 min',
+        difficulty: 'Advanced',
+        price: 5,
+        image: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=800',
+        stripeLink: 'https://buy.stripe.com/3cI4gz3BvfZS7VO0dOcEw15'
+      },
+      {
+        id: 'bouillabaisse',
+        title: 'Bouillabaisse',
+        chef: 'Traditional Marseille',
+        stars: '⭐⭐⭐',
+        description: 'The legendary Provençal fish stew with saffron, fennel, and rouille. Taste the Mediterranean.',
+        time: '2 hrs',
+        difficulty: 'Advanced',
+        price: 10,
+        image: 'https://images.unsplash.com/photo-1534080564583-6be75777b70a?w=800',
+        stripeLink: 'https://buy.stripe.com/7sY4gz8VPaFy6RK4u4cEw16'
+      },
+      {
+        id: 'duck-orange',
+        title: 'Duck à l\'Orange',
+        chef: 'Marie-Antoine Carême',
+        stars: '⭐⭐⭐',
+        description: 'Roasted duck with a bittersweet orange sauce. A dish that defined haute cuisine.',
+        time: '2.5 hrs',
+        difficulty: 'Advanced',
+        price: 10,
+        image: 'https://images.unsplash.com/photo-1580554530778-ca36943938b2?w=800',
+        stripeLink: 'https://buy.stripe.com/5kQbJ13Bv7tmcc43q0cEw17'
+      },
+      {
+        id: 'chocolate-souffle',
+        title: 'Soufflé au Chocolat',
+        chef: 'Antoine Beauvilliers',
+        stars: '⭐⭐⭐',
+        description: 'The legendary risen dessert. Light as air, intensely chocolate, dramatically impressive.',
+        time: '45 min',
+        difficulty: 'Advanced',
+        price: 8,
+        image: 'https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?w=800',
+        stripeLink: 'https://buy.stripe.com/aFa6oH4FzeVOb808KkcEw18'
+      },
+      {
+        id: 'blanquette-veau',
+        title: 'Blanquette de Veau',
+        chef: 'Auguste Escoffier',
+        stars: '⭐⭐',
+        description: 'Tender veal in a creamy white sauce with mushrooms and pearl onions. French comfort food.',
+        time: '2.5 hrs',
+        difficulty: 'Intermediate',
+        price: 8,
+        image: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=800',
+        stripeLink: 'https://buy.stripe.com/3cIbJ1c8114Ya3W0dOcEw19'
+      },
+      {
+        id: 'tarte-tatin',
+        title: 'Tarte Tatin',
+        chef: 'Sisters Tatin',
+        stars: '⭐⭐⭐',
+        description: 'The famous upside-down caramelized apple tart. Born from a beautiful accident.',
+        time: '1.5 hrs',
+        difficulty: 'Intermediate',
+        price: 6,
+        image: 'https://images.unsplash.com/photo-1562007908-17c67e878c88?w=800',
+        stripeLink: 'https://buy.stripe.com/7sY3cvdc5cNGa3We4EcEw1a'
+      },
+      {
+        id: 'consomme',
+        title: 'Consommé Double',
+        chef: 'Auguste Escoffier',
+        stars: '⭐⭐⭐',
+        description: 'Crystal-clear, intensely flavored beef broth. The ultimate test of a French chef.',
+        time: '4 hrs',
+        difficulty: 'Advanced',
+        price: 8,
+        image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800',
+        stripeLink: 'https://buy.stripe.com/cNifZh5JD9Bu1xqf8IcEw1b'
+      },
+      {
+        id: 'ratatouille',
+        title: 'Ratatouille',
+        chef: 'Traditional Provence',
+        stars: '⭐⭐',
+        description: 'The iconic Provençal vegetable stew. Simple ingredients, extraordinary results.',
+        time: '1.5 hrs',
+        difficulty: 'Easy',
+        price: 5,
+        image: 'https://images.unsplash.com/photo-1572453800999-e8d2d1589b7c?w=800',
+        stripeLink: 'https://buy.stripe.com/dRm5kDb3X5leekc8KkcEw1c'
+      },
+      {
+        id: 'lobster-thermidor',
+        title: 'Lobster Thermidor',
+        chef: 'Café de Paris',
+        stars: '⭐⭐⭐',
+        description: 'Lobster baked in a creamy mustard and cognac sauce, gratinéed to perfection.',
+        time: '1.5 hrs',
+        difficulty: 'Advanced',
+        price: 12,
+        image: 'https://images.unsplash.com/photo-1553247407-23251ce81f59?w=800',
+        stripeLink: 'https://buy.stripe.com/5kQ14n3Bv00Udg87GgcEw1d'
+      },
+      {
+        id: 'mille-feuille',
+        title: 'Mille-Feuille',
+        chef: 'Marie-Antoine Carême',
+        stars: '⭐⭐⭐',
+        description: 'A thousand layers of crispy puff pastry with vanilla pastry cream. Architectural dessert.',
+        time: '3 hrs',
+        difficulty: 'Advanced',
+        price: 10,
+        image: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=800',
+        stripeLink: 'https://buy.stripe.com/fZuaEXeg99Bu5NG4u4cEw1e'
+      },
+      {
+        id: 'french-onion-soup',
+        title: 'French Onion Soup',
+        chef: 'Les Halles',
+        stars: '⭐⭐',
+        description: 'Deeply caramelized onions in rich beef broth, gratinéed with Gruyère. Parisian comfort.',
+        time: '2 hrs',
+        difficulty: 'Easy',
+        price: 6,
+        image: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?w=800',
+        stripeLink: 'https://buy.stripe.com/bJe9AT2xr292b806CccEw1f'
+      }
+    ];
+
+    // Populate recipe grid
+    const grid = document.getElementById('recipeGrid');
+    recipes.forEach(recipe => {
+      grid.innerHTML += `
+        <div class="recipe-card" onclick="openModal('${recipe.id}')">
+          <div class="recipe-image" style="background-image: url('${recipe.image}')">
+            <span class="recipe-chef">${recipe.chef}</span>
+            <span class="recipe-stars">${recipe.stars}</span>
+          </div>
+          <div class="recipe-content">
+            <h3 class="recipe-title">${recipe.title}</h3>
+            <p class="recipe-description">${recipe.description}</p>
+            <div class="recipe-meta">
+              <span>⏱ ${recipe.time}</span>
+              <span>📊 ${recipe.difficulty}</span>
+            </div>
+            <div class="recipe-price">
+              <span class="price">$${recipe.price} <span>PDF</span></span>
+              <button class="btn">View Recipe</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+
+    // Modal functions
+    function openModal(id) {
+      const recipe = recipes.find(r => r.id === id);
+      if (!recipe) return;
+
+      document.getElementById('modalImage').style.backgroundImage = `url('${recipe.image}')`;
+      document.getElementById('modalTitle').textContent = recipe.title;
+      document.getElementById('modalChef').textContent = `By ${recipe.chef}`;
+      document.getElementById('modalDescription').textContent = recipe.description;
+      document.getElementById('modalPrice').textContent = `$${recipe.price}`;
+      document.getElementById('modalBuyBtn').onclick = () => window.location.href = recipe.stripeLink;
+
+      document.getElementById('modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') closeModal();
+    });
+
+    function buyCollection(type) {
+      const links = {
+        french: 'https://buy.stripe.com/5kQdR97RL3d65NG5y8cEw1g',
+        pastry: 'https://buy.stripe.com/14A14ndc5bJCdg87GgcEw1h',
+        complete: 'https://buy.stripe.com/14A5kD1tn3d6cc45y8cEw1i'
+      };
+      window.location.href = links[type];
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "chefvault",
+  "version": "1.0.0",
+  "description": "Michelin Star Recipes - PDF Collection",
+  "scripts": {
+    "generate-pdfs": "node generate-pdfs.js",
+    "serve": "npx serve ."
+  },
+  "dependencies": {
+    "puppeteer": "^22.0.0"
+  }
+}
